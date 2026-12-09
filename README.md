@@ -53,6 +53,12 @@ English CMS content can be seeded with `npm run seed:english` (dry-run), then
 `npm run seed:english -- --write`. The import creates missing EN documents in one
 transaction and preserves existing documents, including all other locales.
 
+Security overrides update pinned transitive dependencies without downgrading the
+site packages. Studio remains on Sanity 5; its separate CLI uses the maintained
+8.x release with the updated archive/export APIs. The test suite checks a real
+dataset export against a local fixture API to guard against incompatible archive
+overrides. Revisit the overrides when upstream dependency ranges include the fixes.
+
 ## Content Rules
 
 - All public content should be editable through Sanity for every locale.

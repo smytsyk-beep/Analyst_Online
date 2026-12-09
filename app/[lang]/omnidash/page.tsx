@@ -23,13 +23,7 @@ import OmniDashCtaBottom from '@/components/omnidash/cta-bottom';
 type Props = { params: Promise<{ lang: Locale }> };
 
 type OmniDashBlockType =
-  | 'hero'
-  | 'painPoints'
-  | 'features'
-  | 'howItWorks'
-  | 'pricing'
-  | 'ctaBottom'
-  | 'faq';
+  'hero' | 'painPoints' | 'features' | 'howItWorks' | 'pricing' | 'ctaBottom' | 'faq';
 
 type CmsOmniDashBlock = {
   blockType: OmniDashBlockType;

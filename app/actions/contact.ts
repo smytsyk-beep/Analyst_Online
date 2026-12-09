@@ -47,8 +47,7 @@ const contactFormSchema = z
 export type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export type ContactFormResult =
-  | { success: true }
-  | { success: false; error: string; fieldErrors?: Record<string, string[]> };
+  { success: true } | { success: false; error: string; fieldErrors?: Record<string, string[]> };
 
 /**
  * Submit contact form
