@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://analyst-online.com/${lang}/cases`,
       languages: {
+        en: '/en/cases',
         uk: '/ua/cases',
         ru: '/ru/cases',
         ro: '/ro/cases',

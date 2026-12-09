@@ -2,6 +2,7 @@
 import { createClient } from '@sanity/client';
 import { contactCopy } from '../content/contact.copy';
 import { randomUUID } from 'crypto';
+import { LOCALES } from '../lib/i18n';
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -14,7 +15,7 @@ const client = createClient({
 async function fixContactChannels() {
   console.log('🔧 Fixing Contact Channels with missing keys...\n');
 
-  const locales = ['ru', 'ua', 'ro'] as const;
+  const locales = LOCALES;
 
   for (const locale of locales) {
     const data = contactCopy[locale];

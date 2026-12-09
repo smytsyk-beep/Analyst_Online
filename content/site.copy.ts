@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { englishSiteCopy } from './en/site';
 
 export type ContactPurpose = 'price' | 'question' | 'consultation';
 
@@ -34,6 +35,7 @@ export const CONTACT_LINKS = {
 } as const;
 
 export const siteCopy: Record<Locale, SiteCopy> = {
+  en: englishSiteCopy,
   ru: {
     nav: {
       home: 'Главная',

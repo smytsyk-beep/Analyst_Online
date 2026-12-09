@@ -1,4 +1,6 @@
 import type { Locale } from '@/lib/i18n';
+import { englishOfferPages } from './en/offers';
+import { OFFER_ROUTE_GROUPS } from '@/lib/locale-routes';
 
 export type OfferPageCopy = {
   path: string;
@@ -44,6 +46,7 @@ const roTrainingWhy = [
 ];
 
 export const offerPages: Record<Locale, Record<string, OfferPageCopy>> = {
+  en: englishOfferPages,
   ru: {
     'obuchenie-ai': {
       path: 'obuchenie-ai',
@@ -562,31 +565,13 @@ export const offerPages: Record<Locale, Record<string, OfferPageCopy>> = {
   },
 };
 
-const alternateGroups: Record<Locale, string>[] = [
-  { ru: 'obuchenie-ai', ua: 'navchannia-ai', ro: 'curs-ai' },
-  {
-    ru: 'services/ai-dlya-biznesa',
-    ua: 'services/ai-dlya-biznesu',
-    ro: 'services/ai-pentru-business',
-  },
-  {
-    ru: 'services/avtomatizatsiya-ai',
-    ua: 'services/avtomatyzatsiya-ai',
-    ro: 'services/automatizare-ai',
-  },
-  {
-    ru: 'services/ai-google-sheets-excel',
-    ua: 'services/ai-google-sheets-excel',
-    ro: 'services/ai-google-sheets-excel',
-  },
-];
-
 export function getOfferAlternates(path: string): Record<Locale, string> {
   return (
-    alternateGroups.find((group) => Object.values(group).includes(path)) ?? {
+    OFFER_ROUTE_GROUPS.find((group) => Object.values(group).includes(path)) ?? {
       ru: path,
       ua: path,
       ro: path,
+      en: path,
     }
   );
 }

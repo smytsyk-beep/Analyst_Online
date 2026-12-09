@@ -1,5 +1,7 @@
 // lib/i18n.ts
-export const LOCALES = ['ua', 'ru', 'ro'] as const;
+import { translateOfferPath } from './locale-routes';
+
+export const LOCALES = ['ua', 'ru', 'ro', 'en'] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
@@ -7,6 +9,7 @@ export const DEFAULT_LOCALE: Locale = 'ru';
 
 // cookie that middleware can set (optional but useful)
 export const COUNTRY_COOKIE = 'ao_country';
+export const REQUEST_LOCALE_HEADER = 'x-analyst-locale';
 
 export type I18nPolicy = {
   defaultLocale: Locale; // какая локаль по умолчанию
@@ -31,7 +34,16 @@ export const LOCALE_LABEL: Record<Locale, string> = {
   ua: 'UA',
   ru: 'RU',
   ro: 'RO',
+  en: 'EN',
 };
+
+export function languageTag(locale: Locale): string {
+  return locale === 'ua' ? 'uk' : locale;
+}
+
+export function dateLocale(locale: Locale): string {
+  return { ua: 'uk-UA', ru: 'ru-RU', ro: 'ro-RO', en: 'en-GB' }[locale];
+}
 
 export function ensureLocale(v: string, fallback: Locale = DEFAULT_LOCALE): Locale {
   return isLocale(v) ? v : fallback;
@@ -77,10 +89,10 @@ export function getI18nPolicy(country: string | null): I18nPolicy {
   }
 
   if (c === 'RO') {
-    return { defaultLocale: 'ro', allowedLocales: ['ua', 'ru', 'ro'], showSwitcher: true };
+    return { defaultLocale: 'ro', allowedLocales: LOCALES, showSwitcher: true };
   }
 
-  return { defaultLocale: 'ru', allowedLocales: ['ua', 'ru', 'ro'], showSwitcher: true };
+  return { defaultLocale: 'ru', allowedLocales: LOCALES, showSwitcher: true };
 }
 
 /**
@@ -95,7 +107,7 @@ export function getLocaleFromPathname(pathname: string): Locale | null {
 export function replaceLocalePrefix(pathname: string, locale: Locale): string {
   const parts = pathname.split('/').filter(Boolean);
   if (parts.length === 0) return `/${locale}`;
-  if (isLocale(parts[0])) parts[0] = locale;
-  else parts.unshift(locale);
-  return '/' + parts.join('/');
+  const path = (isLocale(parts[0]) ? parts.slice(1) : parts).join('/');
+  const translatedPath = translateOfferPath(path, locale);
+  return `/${locale}${translatedPath ? `/${translatedPath}` : ''}`;
 }

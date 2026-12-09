@@ -7,6 +7,7 @@ import MobileNav from '@/components/site/mobile-nav';
 import LanguageSwitcher from '@/components/site/language-switcher';
 import ThemeToggle from '@/components/site/theme-toggle';
 import { CONTACT_LINKS, siteCopy } from '@/content/site.copy';
+import { trainingPath } from '@/lib/locale-routes';
 
 export type HeaderProps = {
   lang: Locale;
@@ -28,7 +29,7 @@ export default function Header({ lang, policy }: HeaderProps) {
     {
       id: 'ai-training',
       label: t.nav.aiTraining,
-      href: lang === 'ru' ? '/obuchenie-ai' : lang === 'ua' ? '/navchannia-ai' : '/curs-ai',
+      href: trainingPath(lang),
     },
     { id: 'cases', label: t.nav.cases, href: '/cases' },
     { id: 'blog', label: t.nav.blog, href: '/blog' },
@@ -53,7 +54,7 @@ export default function Header({ lang, policy }: HeaderProps) {
         </Link>
 
         {/* Главное меню */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {nav.map((item) => {
             if (item.id === 'home') {
               return (

@@ -158,6 +158,11 @@ export default async function BlogPostPage({ params }: Props) {
   const { lang, slug } = await params;
 
   const labels: Record<Locale, { backToBlog: string; notFound: string; emptyBody: string }> = {
+    en: {
+      backToBlog: '← Back to blog',
+      notFound: 'Article not found',
+      emptyBody: 'This article has no content yet.',
+    },
     ru: {
       backToBlog: '← Назад к блогу',
       notFound: 'Статья не найдена',

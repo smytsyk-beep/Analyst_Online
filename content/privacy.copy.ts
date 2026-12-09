@@ -1,5 +1,6 @@
 // content/privacy.copy.ts
 import type { Locale } from '@/lib/i18n';
+import { englishPrivacyCopy } from './en/privacy';
 
 export type PrivacyCopy = {
   pageTitle: string;
@@ -12,6 +13,7 @@ export type PrivacyCopy = {
 };
 
 export const privacyCopy: Record<Locale, PrivacyCopy> = {
+  en: englishPrivacyCopy,
   ru: {
     pageTitle: 'Политика конфиденциальности',
     pageSubtitle:

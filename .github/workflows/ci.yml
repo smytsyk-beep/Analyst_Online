@@ -24,10 +24,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 24
+      - name: Setup patched Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.24.0
           cache: npm
 
       - name: Install dependencies
@@ -38,6 +38,12 @@ jobs:
 
       - name: Run ESLint
         run: npm run lint
+
+      - name: Test localization and CMS content
+        run: npm test
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Build Next.js app
         run: npm run build
@@ -97,6 +103,7 @@ jobs:
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          pull: true
           provenance: true
           sbom: true
 

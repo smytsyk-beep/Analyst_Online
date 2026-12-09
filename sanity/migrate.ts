@@ -14,7 +14,10 @@ import { homeCopy } from '../content/home.copy';
 import { servicesCopy } from '../content/services.copy';
 import { omniDashCopy } from '../content/omnidash.copy';
 import { offerPages } from '../content/offer-pages.copy';
-import type { Locale } from '../lib/i18n';
+import { LOCALES, type Locale } from '../lib/i18n';
+import { privacyCopy } from '../content/privacy.copy';
+import { contactCopy } from '../content/contact.copy';
+import { casesCopy } from '../content/cases.copy';
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -24,7 +27,7 @@ const client = createClient({
   useCdn: false,
 });
 
-const locales: Locale[] = ['ru', 'ua', 'ro'];
+const locales = LOCALES;
 
 type SluggedDocument = {
   _type: string;
@@ -458,48 +461,22 @@ async function migrateOmniDashFAQ() {
 // ============================================================================
 
 async function migratePrivacyPage() {
-  console.log('\n🔒 Migrating Privacy page...');
-
   for (const locale of locales) {
-    const doc = {
-      _type: 'page',
-      slug: { _type: 'slug', current: 'privacy' },
-      locale,
-      title:
-        locale === 'ru'
-          ? 'Политика конфиденциальности'
-          : locale === 'ua'
-            ? 'Політика конфіденційності'
-            : 'Politica de confidențialitate',
-      description:
-        locale === 'ru'
-          ? 'Политика обработки персональных данных'
-          : locale === 'ua'
-            ? 'Політика обробки персональних даних'
-            : 'Politica de prelucrare a datelor personale',
-      routePath: 'privacy',
-      pageType: 'privacy',
-      status: 'published',
-      body: [
-        {
-          _type: 'block',
-          style: 'normal',
-          children: [
-            {
-              _type: 'span',
-              text:
-                locale === 'ru'
-                  ? 'Содержимое политики конфиденциальности будет добавлено позже.'
-                  : locale === 'ua'
-                    ? 'Вміст політики конфіденційності буде додано пізніше.'
-                    : 'Conținutul politicii de confidențialitate va fi adăugat mai târziu.',
-            },
-          ],
-        },
-      ],
-    };
-
-    await createOrSkip(doc, `Privacy (${locale})`);
+    const copy = privacyCopy[locale];
+    await createOrSkip(
+      {
+        _type: 'page',
+        slug: { _type: 'slug', current: 'privacy' },
+        locale,
+        title: copy.pageTitle,
+        description: copy.pageSubtitle,
+        routePath: 'privacy',
+        pageType: 'privacy',
+        status: 'published',
+        content: { data: JSON.stringify(copy, null, 2) },
+      },
+      'privacy (' + locale + ')',
+    );
   }
 }
 
@@ -508,43 +485,22 @@ async function migratePrivacyPage() {
 // ============================================================================
 
 async function migrateContactPage() {
-  console.log('\n📧 Migrating Contact page...');
-
   for (const locale of locales) {
-    const doc = {
-      _type: 'page',
-      slug: { _type: 'slug', current: 'contact' },
-      locale,
-      title: locale === 'ru' ? 'Контакты' : locale === 'ua' ? 'Контакти' : 'Contact',
-      description:
-        locale === 'ru'
-          ? 'Свяжитесь с командой для обсуждения вашей задачи'
-          : locale === 'ua'
-            ? "Зв'яжіться з командою для обговорення вашої задачі"
-            : 'Contactează echipa pentru a discuta sarcina ta',
-      routePath: 'contact',
-      pageType: 'contact',
-      status: 'published',
-      body: [
-        {
-          _type: 'block',
-          style: 'normal',
-          children: [
-            {
-              _type: 'span',
-              text:
-                locale === 'ru'
-                  ? 'Форма обратной связи'
-                  : locale === 'ua'
-                    ? "Форма зворотного зв'язку"
-                    : 'Formular de contact',
-            },
-          ],
-        },
-      ],
-    };
-
-    await createOrSkip(doc, `Contact (${locale})`);
+    const copy = contactCopy[locale];
+    await createOrSkip(
+      {
+        _type: 'page',
+        slug: { _type: 'slug', current: 'contact' },
+        locale,
+        title: copy.pageTitle,
+        description: copy.pageSubtitle,
+        routePath: 'contact',
+        pageType: 'contact',
+        status: 'published',
+        content: { data: JSON.stringify(copy, null, 2) },
+      },
+      'contact (' + locale + ')',
+    );
   }
 }
 
@@ -553,43 +509,22 @@ async function migrateContactPage() {
 // ============================================================================
 
 async function migrateCasesPage() {
-  console.log('\n📊 Migrating Cases page...');
-
   for (const locale of locales) {
-    const doc = {
-      _type: 'page',
-      slug: { _type: 'slug', current: 'cases' },
-      locale,
-      title: locale === 'ru' ? 'Кейсы' : locale === 'ua' ? 'Кейси' : 'Cazuri',
-      description:
-        locale === 'ru'
-          ? 'Примеры работы и результаты'
-          : locale === 'ua'
-            ? 'Приклади роботи та результати'
-            : 'Exemple de lucru și rezultate',
-      routePath: 'cases',
-      pageType: 'cases',
-      status: 'published',
-      body: [
-        {
-          _type: 'block',
-          style: 'normal',
-          children: [
-            {
-              _type: 'span',
-              text:
-                locale === 'ru'
-                  ? 'Реальные кейсы появятся здесь в ближайшее время.'
-                  : locale === 'ua'
-                    ? "Реальні кейси з'являться тут найближчим часом."
-                    : 'Cazuri reale vor apărea aici în curând.',
-            },
-          ],
-        },
-      ],
-    };
-
-    await createOrSkip(doc, `Cases (${locale})`);
+    const copy = casesCopy[locale];
+    await createOrSkip(
+      {
+        _type: 'page',
+        slug: { _type: 'slug', current: 'cases' },
+        locale,
+        title: copy.pageTitle,
+        description: copy.pageSubtitle,
+        routePath: 'cases',
+        pageType: 'cases',
+        status: 'published',
+        content: { data: JSON.stringify(copy, null, 2) },
+      },
+      'cases (' + locale + ')',
+    );
   }
 }
 

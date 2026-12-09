@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Mail, MessageCircle } from 'lucide-react';
 import type { Locale } from '@/lib/i18n';
 import { CONTACT_LINKS, siteCopy } from '@/content/site.copy';
+import { trainingPath } from '@/lib/locale-routes';
 
 type FooterProps = {
   lang?: Locale;
@@ -15,7 +16,7 @@ export default function Footer({ lang = 'ru' }: FooterProps) {
     { label: t.nav.services, href: '/services' },
     {
       label: t.nav.aiTraining,
-      href: lang === 'ru' ? '/obuchenie-ai' : lang === 'ua' ? '/navchannia-ai' : '/curs-ai',
+      href: trainingPath(lang),
     },
     { label: t.nav.cases, href: '/cases' },
     { label: t.nav.blog, href: '/blog' },

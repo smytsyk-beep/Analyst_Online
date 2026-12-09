@@ -13,6 +13,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import type { HomeCopy } from '@/content/home.copy';
+import type { Locale } from '@/lib/i18n';
+import { trainingPath } from '@/lib/locale-routes';
 import AnimatedCounter from '@/components/shared/animated-counter';
 import { BentoCard, BentoGrid, BentoVisual } from '@/components/shared/bento';
 import HomeHeroDataScene from '@/components/home/hero-data-scene';
@@ -20,7 +22,7 @@ import { sanityImageUrl, type SanityImageValue } from '@/sanity/image';
 
 type Props = {
   t: HomeCopy;
-  lang: string;
+  lang: Locale;
   media?: HomeLandingMedia;
 };
 
@@ -110,10 +112,8 @@ function contactHref(lang: string, purpose: 'price' | 'question' | 'consultation
   return `/${lang}/contact?purpose=${purpose}`;
 }
 
-function trainingHref(lang: string) {
-  if (lang === 'ua') return `/${lang}/navchannia-ai`;
-  if (lang === 'ro') return `/${lang}/curs-ai`;
-  return `/${lang}/obuchenie-ai`;
+function trainingHref(lang: Locale) {
+  return `/${lang}${trainingPath(lang)}`;
 }
 
 export default function HomeLanding({ t, lang, media }: Props) {

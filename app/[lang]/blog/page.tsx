@@ -42,6 +42,12 @@ type CmsBlogPage = {
 };
 
 const blogLabels: Record<Locale, { title: string; subtitle: string; empty: string }> = {
+  en: {
+    title: 'Blog',
+    subtitle:
+      'Practical articles on AI, analytics, automation, reports and dashboards for business.',
+    empty: 'Articles will appear here soon.',
+  },
   ru: {
     title: 'Блог',
     subtitle: 'Статьи об AI, аналитике, автоматизации, отчётах и дашбордах для бизнеса.',
@@ -89,6 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://analyst-online.com/${lang}/blog`,
       languages: {
+        en: '/en/blog',
         uk: '/ua/blog',
         ru: '/ru/blog',
         ro: '/ro/blog',
