@@ -4,5 +4,6 @@ build
 dist
 node_modules
 .cache
+.backups
 package-lock.json
 coverage

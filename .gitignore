@@ -59,6 +59,7 @@ coverage/
 # Production deployment state and certificates
 /.release.env
 /certs/
+/.backups/
 
 # Local SSH keys must live in the user's ~/.ssh directory, never in the repository
 /analyst-online-admin*

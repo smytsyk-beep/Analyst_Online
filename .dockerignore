@@ -2,6 +2,7 @@
 .github
 .next
 .cache
+.backups
 .vercel
 .continue
 node_modules
