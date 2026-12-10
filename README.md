@@ -14,7 +14,7 @@ Production: https://analyst-online.com/ru
 
 ## Locales And Routes
 
-- Locales: `ua`, `ru`, `ro`.
+- Locales: `ua`, `ru`, `ro`, `en`.
 - Base routes: `/[lang]`, `/[lang]/services`, `/[lang]/cases`, `/[lang]/blog`, `/[lang]/contact`, `/[lang]/privacy`, `/[lang]/omnidash`.
 - Initial AI SEO cluster:
   - `/ru/obuchenie-ai`
@@ -22,7 +22,9 @@ Production: https://analyst-online.com/ru
   - `/ru/services/avtomatizatsiya-ai`
   - `/ru/services/ai-google-sheets-excel`
 
-Equivalent UA/RO routes are implemented for locale parity.
+Equivalent UA/RO/EN routes are implemented for locale parity. English AI routes:
+`/en/ai-training`, `/en/services/ai-for-business`, `/en/services/ai-automation`,
+`/en/services/ai-google-sheets-excel`.
 
 ## Tech Stack
 
@@ -34,15 +36,28 @@ Equivalent UA/RO routes are implemented for locale parity.
 
 ## Development
 
+Use Node.js 24.24.0 or a newer patched 24.x release. Docker and CI pin 24.24.0.
+
 ```bash
 npm install
 npm run dev
 npm run lint
+npm test
 npm run build
 ```
 
 Production deployment and DNS setup are documented in
 [`docs/VPS_DEPLOYMENT.md`](docs/VPS_DEPLOYMENT.md).
+
+English CMS content can be seeded with `npm run seed:english` (dry-run), then
+`npm run seed:english -- --write`. The import creates missing EN documents in one
+transaction and preserves existing documents, including all other locales.
+
+Security overrides update pinned transitive dependencies without downgrading the
+site packages. Studio remains on Sanity 5; its separate CLI uses the maintained
+8.x release with the updated archive/export APIs. The test suite checks a real
+dataset export against a local fixture API to guard against incompatible archive
+overrides. Revisit the overrides when upstream dependency ranges include the fixes.
 
 ## Content Rules
 

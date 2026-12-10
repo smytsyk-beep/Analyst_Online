@@ -1,5 +1,6 @@
 // content/omnidash.copy.ts
 import type { Locale } from '@/lib/i18n';
+import { englishOmniDashCopy } from './en/omnidash';
 
 export type PainPoint = {
   title: string;
@@ -76,6 +77,7 @@ export type OmniDashCopy = {
 };
 
 export const omniDashCopy: Record<Locale, OmniDashCopy> = {
+  en: englishOmniDashCopy,
   ru: {
     heroBadge: 'Аналитика для e-commerce',
     heroTitle: 'Видите выручку. Но не видите прибыль.',

@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { englishHomeCopy } from './en/home';
 
 export type HomeCopy = {
   metaTitle: string;
@@ -36,6 +37,7 @@ export type HomeCopy = {
 };
 
 export const homeCopy: Record<Locale, HomeCopy> = {
+  en: englishHomeCopy,
   ru: {
     metaTitle: 'Analyst Online — AI, аналитика и автоматизация для бизнеса',
     heroBadge: 'AI, аналитика и автоматизация для малого бизнеса',

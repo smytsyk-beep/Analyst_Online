@@ -1,3 +1,4 @@
+import { dateLocale } from '@/lib/i18n';
 // components/blog/post-header.tsx
 import Image from 'next/image';
 import { urlFor } from '@/sanity/image';
@@ -48,14 +49,11 @@ export default function PostHeader({
   lang,
 }: PostHeaderProps) {
   const coverImageUrl = getCoverImageUrl(coverImage);
-  const formattedDate = new Date(publishedAt).toLocaleDateString(
-    lang === 'ru' ? 'ru-RU' : lang === 'ua' ? 'uk-UA' : 'ro-RO',
-    {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    },
-  );
+  const formattedDate = new Date(publishedAt).toLocaleDateString(dateLocale(lang), {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 
   return (
     <header className="space-y-6">

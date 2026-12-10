@@ -9,6 +9,8 @@ import GlobalParallaxBackground from '@/components/shared/global-parallax-backgr
 import MobileBottomNav from '@/components/site/mobile-bottom-nav';
 import { COUNTRY_COOKIE, getI18nPolicy, isLocale, type Locale } from '@/lib/i18n';
 import { siteCopy } from '@/content/site.copy';
+import { trainingPath } from '@/lib/locale-routes';
+import DocumentLanguage from '@/components/site/document-language';
 
 export default async function LangLayout({
   children,
@@ -33,7 +35,7 @@ export default async function LangLayout({
     {
       id: 'ai-training',
       label: t.nav.aiTraining,
-      href: locale === 'ru' ? '/obuchenie-ai' : locale === 'ua' ? '/navchannia-ai' : '/curs-ai',
+      href: trainingPath(locale),
     },
     { id: 'cases', label: t.nav.cases, href: '/cases' },
     { id: 'blog', label: t.nav.blog, href: '/blog' },
@@ -42,6 +44,7 @@ export default async function LangLayout({
 
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-hidden">
+      <DocumentLanguage locale={locale} />
       <GlobalParallaxBackground />
       <Header lang={locale} policy={policy} />
       <main className="relative z-10 flex-1 pb-24 md:pb-0">{children}</main>

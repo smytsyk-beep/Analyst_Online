@@ -2,6 +2,7 @@
 import { createClient } from '@sanity/client';
 import { contactCopy } from '../content/contact.copy';
 import { randomUUID } from 'crypto';
+import { LOCALES } from '../lib/i18n';
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -14,7 +15,7 @@ const client = createClient({
 async function migrateContactInfo() {
   console.log('🚀 Starting Contact Info migration to Sanity...\n');
 
-  const locales = ['ru', 'ua', 'ro'] as const;
+  const locales = LOCALES;
   const failedLocales: string[] = [];
 
   for (const locale of locales) {

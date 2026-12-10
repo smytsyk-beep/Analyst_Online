@@ -1,5 +1,6 @@
 // content/contact.copy.ts
 import type { Locale } from '@/lib/i18n';
+import { englishContactCopy } from './en/contact';
 import type { ContactPurpose } from '@/content/site.copy';
 
 export type ContactChannel = {
@@ -38,6 +39,7 @@ export type ContactCopy = {
 };
 
 export const contactCopy: Record<Locale, ContactCopy> = {
+  en: englishContactCopy,
   ru: {
     pageTitle: 'Контакты',
     pageSubtitle: 'Напишите — команда разберёт задачу и предложит следующий шаг.',

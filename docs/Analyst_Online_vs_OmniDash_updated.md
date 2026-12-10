@@ -159,6 +159,7 @@ Base locale routes:
 - `/ua`
 - `/ru`
 - `/ro`
+- `/en`
 
 Core pages:
 
@@ -450,6 +451,7 @@ Locales:
 - `ua`
 - `ru`
 - `ro`
+- `en`
 
 Geo behavior:
 

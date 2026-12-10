@@ -13,6 +13,11 @@ const MESSAGES: Record<
     back: string;
   }
 > = {
+  en: {
+    title: 'Page not found',
+    description: 'We could not find this page. The link may be out of date or contain a typo.',
+    back: 'Back to home',
+  },
   ua: {
     title: 'Сторінку не знайдено',
     description:

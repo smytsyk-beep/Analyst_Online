@@ -1,5 +1,6 @@
 // content/cases.copy.ts
 import type { Locale } from '@/lib/i18n';
+import { englishCasesCopy } from './en/cases';
 
 export type CasesCopy = {
   pageTitle: string;
@@ -13,6 +14,7 @@ export type CasesCopy = {
 };
 
 export const casesCopy: Record<Locale, CasesCopy> = {
+  en: englishCasesCopy,
   ru: {
     pageTitle: 'Кейсы',
     pageSubtitle: 'Реальные примеры работы с клиентами.',

@@ -27,7 +27,7 @@ export default function MobileNav({ lang, nav }: MobileNavProps) {
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <button
-          className="flex items-center justify-center rounded-md border border-border/70 bg-card/70 p-2 text-foreground/75 opacity-80 backdrop-blur-xl hover:text-primary hover:opacity-100 md:hidden"
+          className="flex items-center justify-center rounded-md border border-border/70 bg-card/70 p-2 text-foreground/75 opacity-80 backdrop-blur-xl hover:text-primary hover:opacity-100 xl:hidden"
           aria-label="Open menu"
         >
           <Menu size={20} />

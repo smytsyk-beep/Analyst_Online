@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://analyst-online.com/${lang}/privacy`,
       languages: {
+        en: '/en/privacy',
         uk: '/ua/privacy',
         ru: '/ru/privacy',
         ro: '/ro/privacy',

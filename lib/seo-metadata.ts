@@ -15,6 +15,7 @@ type SocialPreviewInput = {
 export function localeToOpenGraphLocale(locale: string) {
   if (locale === 'ua') return 'uk_UA';
   if (locale === 'ro') return 'ro_RO';
+  if (locale === 'en') return 'en_GB';
   return 'ru_RU';
 }
 

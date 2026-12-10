@@ -23,13 +23,7 @@ import OmniDashCtaBottom from '@/components/omnidash/cta-bottom';
 type Props = { params: Promise<{ lang: Locale }> };
 
 type OmniDashBlockType =
-  | 'hero'
-  | 'painPoints'
-  | 'features'
-  | 'howItWorks'
-  | 'pricing'
-  | 'ctaBottom'
-  | 'faq';
+  'hero' | 'painPoints' | 'features' | 'howItWorks' | 'pricing' | 'ctaBottom' | 'faq';
 
 type CmsOmniDashBlock = {
   blockType: OmniDashBlockType;
@@ -162,12 +156,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cmsPage = await loadOmniDashPageDoc(lang);
 
   const titles: Record<Locale, string> = {
+    en: 'OmniDash — e-commerce analytics | Analyst Online',
     ru: 'OmniDash — аналитика для e-commerce | Analyst Online',
     ua: 'OmniDash — аналітика для e-commerce | Analyst Online',
     ro: 'OmniDash — analytics pentru e-commerce | Analyst Online',
   };
 
   const descriptions: Record<Locale, string> = {
+    en: 'E-commerce analytics with advertising, sales and expenses in one dashboard. Setup from €99, subscription from €49/month.',
     ru: 'Готовая система аналитики для малого e-commerce. Реклама, продажи и расходы в одном дашборде. Настройка от €99, подписка от €49/мес.',
     ua: 'Готова система аналітики для малого e-commerce. Реклама, продажі та витрати в одному дашборді. Налаштування від €99, підписка від €49/міс.',
     ro: 'Sistem gata de analytics pentru e-commerce mic. Reclamă, vânzări și cheltuieli într-un singur dashboard. Configurare de la €99, abonament de la €49/lună.',
@@ -182,6 +178,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://analyst-online.com/${lang}/omnidash`,
       languages: {
+        en: '/en/omnidash',
         uk: '/ua/omnidash',
         ru: '/ru/omnidash',
         ro: '/ro/omnidash',

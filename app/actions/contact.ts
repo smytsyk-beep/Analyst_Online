@@ -2,6 +2,7 @@
 'use server';
 
 import { z } from 'zod';
+import { LOCALES } from '@/lib/i18n';
 import { sendTelegramNotification } from '@/lib/telegram';
 import { appendLeadToSheet } from '@/lib/google-sheets';
 import {
@@ -30,7 +31,7 @@ const contactFormSchema = z
     messenger: z.string().trim().max(120).optional().default(''),
     message: z.string().trim().min(15, 'Message must be at least 15 characters').max(1000),
     purpose: z.enum(['price', 'question', 'consultation']).default('consultation'),
-    locale: z.enum(['ru', 'ua', 'ro']),
+    locale: z.enum(LOCALES),
     website: z.string().trim().max(200).optional().default(''),
     formToken: z.string().min(1),
     turnstileToken: z.string().optional().default(''),
@@ -46,8 +47,7 @@ const contactFormSchema = z
 export type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export type ContactFormResult =
-  | { success: true }
-  | { success: false; error: string; fieldErrors?: Record<string, string[]> };
+  { success: true } | { success: false; error: string; fieldErrors?: Record<string, string[]> };
 
 /**
  * Submit contact form

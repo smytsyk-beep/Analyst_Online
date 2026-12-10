@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/co
 import type { Locale } from '@/lib/i18n';
 import { siteCopy } from '@/content/site.copy';
 import { cn } from '@/lib/utils';
+import { trainingPath } from '@/lib/locale-routes';
 
 type NavItem = {
   id: string;
@@ -24,7 +25,7 @@ export default function MobileBottomNav({ lang, nav }: MobileBottomNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const t = siteCopy[lang];
-  const moreLabel = lang === 'ru' ? 'Ещё' : lang === 'ua' ? 'Ще' : 'Mai mult';
+  const moreLabel = { ru: 'Ещё', ua: 'Ще', ro: 'Mai mult', en: 'More' }[lang];
 
   const primaryItems = [
     { id: 'home', label: t.nav.home, href: `/${lang}`, Icon: Home },
@@ -32,7 +33,7 @@ export default function MobileBottomNav({ lang, nav }: MobileBottomNavProps) {
     {
       id: 'ai-training',
       label: t.nav.aiTraining,
-      href: `/${lang}${lang === 'ru' ? '/obuchenie-ai' : lang === 'ua' ? '/navchannia-ai' : '/curs-ai'}`,
+      href: `/${lang}${trainingPath(lang)}`,
       Icon: Bot,
     },
     { id: 'contact', label: t.nav.contacts, href: `/${lang}/contact`, Icon: MessageCircle },

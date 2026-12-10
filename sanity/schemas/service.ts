@@ -1,3 +1,4 @@
+import { localeOptions } from '../locales';
 // sanity/schemas/service.ts
 import { defineType, defineField } from 'sanity';
 import { slugIsUniqueByLocale } from './slugIsUniqueByLocale';
@@ -29,11 +30,7 @@ export default defineType({
       title: 'Locale',
       type: 'string',
       options: {
-        list: [
-          { title: 'Russian', value: 'ru' },
-          { title: 'Ukrainian', value: 'ua' },
-          { title: 'Romanian', value: 'ro' },
-        ],
+        list: localeOptions,
         layout: 'radio',
       },
       validation: (Rule) => Rule.required(),

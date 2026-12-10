@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { type Locale, replaceLocalePrefix } from '@/lib/i18n';
+import { type Locale, languageTag, replaceLocalePrefix } from '@/lib/i18n';
 
 type LanguageSwitcherProps = {
   currentLang: Locale;
@@ -19,6 +19,9 @@ export default function LanguageSwitcher({ currentLang, availableLocales }: Lang
         <Link
           key={locale}
           href={replaceLocalePrefix(pathname, locale)}
+          hrefLang={languageTag(locale)}
+          aria-current={locale === currentLang ? 'page' : undefined}
+          title={{ ua: 'Українська', ru: 'Русский', ro: 'Română', en: 'English' }[locale]}
           className={`rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
             locale === currentLang
               ? 'border-primary bg-primary text-primary-foreground'

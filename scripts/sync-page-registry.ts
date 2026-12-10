@@ -6,7 +6,7 @@ import { privacyCopy } from '../content/privacy.copy';
 import { casesCopy } from '../content/cases.copy';
 import { omniDashCopy } from '../content/omnidash.copy';
 import { offerPages } from '../content/offer-pages.copy';
-import type { Locale } from '../lib/i18n';
+import { LOCALES, type Locale } from '../lib/i18n';
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
@@ -16,7 +16,7 @@ const client = createClient({
   useCdn: false,
 });
 
-const locales: Locale[] = ['ru', 'ua', 'ro'];
+const locales = LOCALES;
 
 type PageSeed = {
   slug: string;
@@ -45,6 +45,11 @@ type ExistingPage = {
 };
 
 const blogCopy: Record<Locale, { title: string; description: string }> = {
+  en: {
+    title: 'Blog',
+    description:
+      'Practical articles on AI, analytics, automation, reports and dashboards for business.',
+  },
   ru: {
     title: 'Блог',
     description: 'Статьи об AI, аналитике, автоматизации, отчётах и дашбордах для бизнеса.',
@@ -61,6 +66,10 @@ const blogCopy: Record<Locale, { title: string; description: string }> = {
 };
 
 const omnidashMeta: Record<Locale, { title: string; description: string }> = {
+  en: {
+    title: 'OmniDash',
+    description: 'E-commerce reporting with advertising, sales and expenses in one dashboard.',
+  },
   ru: {
     title: 'OmniDash',
     description:

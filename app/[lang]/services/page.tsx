@@ -55,6 +55,7 @@ const primaryServiceIds = new Set([
 ]);
 
 const priorityLabel: Record<Locale, string> = {
+  en: 'Featured',
   ru: 'Приоритет',
   ua: 'Пріоритет',
   ro: 'Prioritar',
@@ -247,6 +248,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://analyst-online.com/${lang}/services`,
       languages: {
+        en: '/en/services',
         uk: '/ua/services',
         ru: '/ru/services',
         ro: '/ro/services',

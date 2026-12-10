@@ -8,21 +8,42 @@ if (!baseUrlInput) {
 
 const baseUrl = new URL(baseUrlInput);
 const expectedOrigin = baseUrl.origin;
-const routes = [
-  '/ru',
-  '/ua',
-  '/ro',
-  '/ru/services',
-  '/ru/cases',
-  '/ru/blog',
-  '/ru/omnidash',
-  '/ru/privacy',
-  '/ru/contact',
-  '/studio',
-];
+const locales = ['ua', 'ru', 'ro', 'en'];
+const corePaths = ['', '/services', '/cases', '/blog', '/omnidash', '/privacy', '/contact'];
+const offerPaths = {
+  ru: [
+    'obuchenie-ai',
+    'services/ai-dlya-biznesa',
+    'services/avtomatizatsiya-ai',
+    'services/ai-google-sheets-excel',
+  ],
+  ua: [
+    'navchannia-ai',
+    'services/ai-dlya-biznesu',
+    'services/avtomatyzatsiya-ai',
+    'services/ai-google-sheets-excel',
+  ],
+  ro: [
+    'curs-ai',
+    'services/ai-pentru-business',
+    'services/automatizare-ai',
+    'services/ai-google-sheets-excel',
+  ],
+  en: [
+    'ai-training',
+    'services/ai-for-business',
+    'services/ai-automation',
+    'services/ai-google-sheets-excel',
+  ],
+};
+const routes = locales.flatMap((locale) => [
+  ...corePaths.map((path) => `/${locale}${path}`),
+  ...offerPaths[locale].map((path) => `/${locale}/${path}`),
+]);
 
 async function fetchChecked(path, init) {
   const response = await fetch(new URL(path, baseUrl), {
+    redirect: 'manual',
     signal: AbortSignal.timeout(15_000),
     ...init,
   });
@@ -47,7 +68,7 @@ async function main() {
   });
   const rootLocation = rootResponse.headers.get('location') || '';
   const rootRedirectPath = rootLocation ? new URL(rootLocation, baseUrl).pathname : '';
-  if (![307, 308].includes(rootResponse.status) || !/^\/(ru|ua|ro)$/.test(rootRedirectPath)) {
+  if (![307, 308].includes(rootResponse.status) || !/^\/(ru|ua|ro|en)$/.test(rootRedirectPath)) {
     throw new Error(`/ returned ${rootResponse.status} with unexpected location ${rootLocation}`);
   }
 
@@ -57,7 +78,27 @@ async function main() {
     if (body.includes('analyst-online.vercel.app')) {
       throw new Error(`${route} still contains an analyst-online.vercel.app URL`);
     }
+    const locale = route.split('/')[1];
+    const htmlLanguage = locale === 'ua' ? 'uk' : locale;
+    if (!new RegExp(`<html[^>]*lang="${htmlLanguage}"`).test(body)) {
+      throw new Error(`${route} has an incorrect HTML language`);
+    }
+    const headings = body.match(/<h1\b/g) || [];
+    if (headings.length !== 1) throw new Error(`${route} must have exactly one H1`);
+    const canonical = body.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
+    if (canonical !== `https://analyst-online.com${route}`) {
+      throw new Error(`${route} has an unexpected canonical URL ${canonical}`);
+    }
+    for (const anchor of body.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
+      if (!/^(UA|RU|RO|EN)$/.test(anchor[1].replace(/<[^>]*>/g, '').trim())) continue;
+      const href = anchor[0].match(/href="([^"]+)"/)?.[1];
+      if (!routes.includes(href)) throw new Error(`${route} has an invalid language link ${href}`);
+    }
+    if (locale === 'en' && !/>EN<\/a>/.test(body)) {
+      throw new Error(`${route} does not show the EN language option`);
+    }
   }
+  await fetchChecked('/studio');
 
   const robots = await (await fetchChecked('/robots.txt')).text();
   const sitemap = await (await fetchChecked('/sitemap.xml')).text();
@@ -74,7 +115,15 @@ async function main() {
     }
   }
 
-  console.log(`Production smoke test passed for ${expectedOrigin} (${health.revision}).`);
+  for (const route of routes) {
+    if (!sitemap.includes(`<loc>https://analyst-online.com${route}</loc>`)) {
+      throw new Error(`${route} is missing from sitemap.xml`);
+    }
+  }
+
+  console.log(
+    `Production smoke test passed for ${expectedOrigin}: ${routes.length} localized pages (${health.revision}).`,
+  );
 }
 
 main().catch((error) => {

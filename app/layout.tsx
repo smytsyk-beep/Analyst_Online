@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+import { headers } from 'next/headers';
+import { ensureLocale, languageTag, REQUEST_LOCALE_HEADER } from '@/lib/i18n';
 import './globals.css';
 
 const inter = Inter({
@@ -56,9 +58,11 @@ const themeInitScript = `
 })();
 `;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const requestHeaders = await headers();
+  const locale = ensureLocale(requestHeaders.get(REQUEST_LOCALE_HEADER) ?? 'en', 'en');
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={languageTag(locale)} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />

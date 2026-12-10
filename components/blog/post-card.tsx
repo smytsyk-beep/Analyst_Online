@@ -1,3 +1,4 @@
+import { dateLocale } from '@/lib/i18n';
 // components/blog/post-card.tsx
 import Link from 'next/link';
 import Image from 'next/image';
@@ -47,14 +48,11 @@ function getCoverImageUrl(coverImage: BlogCoverImage | undefined): string | unde
 
 export default function PostCard({ post, lang }: PostCardProps) {
   const coverImageUrl = getCoverImageUrl(post.coverImage);
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString(
-    lang === 'ru' ? 'ru-RU' : lang === 'ua' ? 'uk-UA' : 'ro-RO',
-    {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    },
-  );
+  const formattedDate = new Date(post.publishedAt).toLocaleDateString(dateLocale(lang), {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 
   return (
     <Link

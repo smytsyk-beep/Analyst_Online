@@ -7,6 +7,8 @@ import {
   getCountryFromHeaders,
   getI18nPolicy,
   isLocale,
+  replaceLocalePrefix,
+  REQUEST_LOCALE_HEADER,
 } from './lib/i18n';
 
 function getLocaleFromPathname(pathname: string) {
@@ -31,6 +33,11 @@ export default function middleware(req: NextRequest) {
   const policy = getI18nPolicy(country);
 
   const currentLocale = getLocaleFromPathname(pathname);
+  const next = () => {
+    const requestHeaders = new Headers(req.headers);
+    requestHeaders.set(REQUEST_LOCALE_HEADER, currentLocale ?? DEFAULT_LOCALE);
+    return NextResponse.next({ request: { headers: requestHeaders } });
+  };
 
   // helper: собрать redirect + поставить cookie
   const withCookie = (res: NextResponse) => {
@@ -49,12 +56,11 @@ export default function middleware(req: NextRequest) {
 
     if (currentLocale !== forced) {
       const url = req.nextUrl.clone();
-      const rest = currentLocale ? pathname.slice(currentLocale.length + 1) : pathname;
-      url.pathname = `/${forced}${rest === '/' ? '' : rest}`;
+      url.pathname = replaceLocalePrefix(pathname, forced);
       return withCookie(NextResponse.redirect(url));
     }
 
-    return withCookie(NextResponse.next());
+    return withCookie(next());
   }
 
   // 2) Если нет префикса локали — редиректим на дефолт по стране
@@ -62,12 +68,12 @@ export default function middleware(req: NextRequest) {
     const url = req.nextUrl.clone();
     const base = policy.defaultLocale ?? DEFAULT_LOCALE;
 
-    url.pathname = `/${base}${pathname === '/' ? '' : pathname}`;
+    url.pathname = replaceLocalePrefix(pathname, base);
     return withCookie(NextResponse.redirect(url));
   }
 
   // 3) Иначе пропускаем
-  return withCookie(NextResponse.next());
+  return withCookie(next());
 }
 
 export const config = {

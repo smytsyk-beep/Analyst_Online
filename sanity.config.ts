@@ -1,3 +1,4 @@
+import { localeOptions } from './sanity/locales';
 // sanity.config.ts
 import { defineConfig } from 'sanity';
 import { structureTool, type StructureBuilder, type StructureResolver } from 'sanity/structure';
@@ -5,11 +6,7 @@ import { visionTool } from '@sanity/vision';
 import { schemaTypes } from './sanity/schemas';
 import { sanityConfig } from './sanity/config';
 
-const locales = [
-  { title: 'Russian', value: 'ru' },
-  { title: 'Ukrainian', value: 'ua' },
-  { title: 'Romanian', value: 'ro' },
-];
+const locales = localeOptions;
 
 function localeList(S: StructureBuilder, type: string, title: string) {
   return S.listItem()

@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import { englishServicesCopy } from './en/services';
 
 export type Service = {
   id: string;
@@ -27,6 +28,7 @@ export type ServicesCopy = {
 };
 
 export const servicesCopy: Record<Locale, ServicesCopy> = {
+  en: englishServicesCopy,
   ru: {
     heroBadge: 'Новая версия Analyst Online',
     pageTitle: 'AI, автоматизация и аналитика для бизнеса',

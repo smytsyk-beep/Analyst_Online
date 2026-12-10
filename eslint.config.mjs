@@ -5,7 +5,14 @@ import prettier from 'eslint-config-prettier';
 
 export default defineConfig([
   // глобальные игноры
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'node_modules/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/**',
+    '.cache/**',
+    'out/**',
+    'build/**',
+    'node_modules/**',
+    'next-env.d.ts',
+  ]),
 
   // игнорим конфиги/генераторы (там часто CJS/require и др.)
   {

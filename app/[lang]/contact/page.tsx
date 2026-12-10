@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let cmsPage: CmsContactPage | null = null;
 
   const titles: Record<Locale, string> = {
+    en: 'Contact — Analyst Online',
     ru: 'Контакты — Analyst Online',
     ua: 'Контакти — Analyst Online',
     ro: 'Contact — Analyst Online',
@@ -61,6 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://analyst-online.com/${lang}/contact`,
       languages: {
+        en: '/en/contact',
         uk: '/ua/contact',
         ru: '/ru/contact',
         ro: '/ro/contact',
