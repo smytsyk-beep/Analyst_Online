@@ -89,13 +89,30 @@ async function main() {
     if (canonical !== `https://analyst-online.com${route}`) {
       throw new Error(`${route} has an unexpected canonical URL ${canonical}`);
     }
-    for (const anchor of body.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
-      if (!/^(UA|RU|RO|EN)$/.test(anchor[1].replace(/<[^>]*>/g, '').trim())) continue;
-      const href = anchor[0].match(/href="([^"]+)"/)?.[1];
-      if (!routes.includes(href)) throw new Error(`${route} has an invalid language link ${href}`);
+    const languageSelect = body.match(
+      /<select\b[^>]*name="language"[^>]*>([\s\S]*?)<\/select>/,
+    )?.[1];
+    if (!languageSelect) throw new Error(`${route} does not show the language dropdown`);
+    const options = [...languageSelect.matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/g)];
+    if (options.length !== locales.length) {
+      throw new Error(`${route} does not offer all four languages`);
     }
-    if (locale === 'en' && !/>EN<\/a>/.test(body)) {
-      throw new Error(`${route} does not show the EN language option`);
+    let selectedPath;
+    const offeredLocales = new Set();
+    for (const [, attributes, label] of options) {
+      const destination = attributes.match(/\bvalue="([^"]+)"/)?.[1];
+      if (!routes.includes(destination)) {
+        throw new Error(`${route} has an invalid language destination ${destination}`);
+      }
+      const optionLocale = destination.split('/')[1];
+      if (label.trim() !== optionLocale.toUpperCase()) {
+        throw new Error(`${route} has an incorrect language label ${label}`);
+      }
+      offeredLocales.add(optionLocale);
+      if (/\bselected(?:=|\s|$)/.test(attributes)) selectedPath = destination;
+    }
+    if (offeredLocales.size !== locales.length || selectedPath !== route) {
+      throw new Error(`${route} has an incorrect language selection`);
     }
   }
   await fetchChecked('/studio');
