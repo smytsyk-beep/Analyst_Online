@@ -9,7 +9,17 @@ if (!baseUrlInput) {
 const baseUrl = new URL(baseUrlInput);
 const expectedOrigin = baseUrl.origin;
 const locales = ['ua', 'ru', 'ro', 'en'];
-const corePaths = ['', '/services', '/cases', '/blog', '/omnidash', '/privacy', '/contact'];
+const firstCase = '/cases/telegram-multicalendar';
+const corePaths = [
+  '',
+  '/services',
+  '/cases',
+  firstCase,
+  '/blog',
+  '/omnidash',
+  '/privacy',
+  '/contact',
+];
 const offerPaths = {
   ru: [
     'obuchenie-ai',
@@ -79,6 +89,16 @@ async function main() {
       throw new Error(`${route} still contains an analyst-online.vercel.app URL`);
     }
     const locale = route.split('/')[1];
+    if (route === `/${locale}/cases` && !body.includes(`href="/${locale}${firstCase}"`)) {
+      throw new Error(`${route} is missing the published MultiCalendar case card`);
+    }
+    if (
+      route === `/${locale}${firstCase}` &&
+      (!/<h1\b[^>]*>MultiCalendar Bot<\/h1>/.test(body) ||
+        !body.includes(`href="/${locale}/contact?purpose=question"`))
+    ) {
+      throw new Error(`${route} is missing the case or its contact link`);
+    }
     const htmlLanguage = locale === 'ua' ? 'uk' : locale;
     if (!new RegExp(`<html[^>]*lang="${htmlLanguage}"`).test(body)) {
       throw new Error(`${route} has an incorrect HTML language`);
