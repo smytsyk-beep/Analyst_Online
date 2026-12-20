@@ -70,10 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  const caseRoutes = await getCaseRoutes().catch(() => {
-    console.warn('Could not fetch published case routes for the sitemap.');
-    return [];
-  });
+  const caseRoutes = await getCaseRoutes();
   for (const study of caseRoutes) {
     entries.push({
       url: `${BASE_URL}${casePath(study.locale, study.slug)}`,

@@ -55,26 +55,54 @@ const publishedOptions = { ...sanityFetchOptions('caseStudy'), perspective: 'pub
 
 export async function getCases(locale: Locale): Promise<CaseSummary[]> {
   if (!isSanityConfigured()) return [multiCalendarCase(locale)];
-  return sanityClient.fetch(caseStudiesListQuery, { locale }, publishedOptions);
+  try {
+    return await sanityClient.fetch<CaseSummary[]>(
+      caseStudiesListQuery,
+      { locale },
+      publishedOptions,
+    );
+  } catch {
+    console.warn('Using the local case list because Sanity is unavailable.');
+    return [multiCalendarCase(locale)];
+  }
 }
 
 export const getCaseStudy = cache(
   async (locale: Locale, slug: string): Promise<CaseStudy | null> => {
     if (!isSanityConfigured()) return slug === multiCalendarSlug ? multiCalendarCase(locale) : null;
-    return sanityClient.fetch(caseStudyQuery, { locale, slug }, publishedOptions);
+    try {
+      return await sanityClient.fetch<CaseStudy | null>(
+        caseStudyQuery,
+        { locale, slug },
+        publishedOptions,
+      );
+    } catch (error) {
+      if (slug !== multiCalendarSlug) throw error;
+      console.warn('Using the local MultiCalendar case because Sanity is unavailable.');
+      return multiCalendarCase(locale);
+    }
   },
 );
 
 type CaseRoute = { slug: string; locale: Locale; publishedAt: string; _updatedAt?: string };
 
 export const getCaseRoutes = cache(async (): Promise<CaseRoute[]> => {
-  if (!isSanityConfigured())
-    return LOCALES.map((locale) => ({
-      locale,
-      slug: multiCalendarSlug,
-      publishedAt: multiCalendarCase(locale).publishedAt,
-    }));
-  return sanityClient.fetch(allCasesForSitemapQuery, { locales: [...LOCALES] }, publishedOptions);
+  if (isSanityConfigured()) {
+    try {
+      return await sanityClient.fetch<CaseRoute[]>(
+        allCasesForSitemapQuery,
+        { locales: [...LOCALES] },
+        publishedOptions,
+      );
+    } catch {
+      console.warn('Using local case routes because Sanity is unavailable.');
+    }
+  }
+  return LOCALES.map((locale) => ({
+    locale,
+    slug: multiCalendarSlug,
+    publishedAt: multiCalendarCase(locale).publishedAt,
+  }));
 });
 
 export function casePath(locale: Locale, slug: string) {
