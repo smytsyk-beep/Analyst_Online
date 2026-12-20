@@ -6,6 +6,7 @@ import { allBlogPostsForSitemapQuery, allPagesForSitemapQuery } from '@/sanity/q
 import { isSanityConfigured } from '@/sanity/config';
 import { sanityFetchOptions } from '@/sanity/fetch';
 import { getAllOfferPages, getOfferAlternates } from '@/content/offer-pages.copy';
+import { caseLanguages, casePath, getCaseRoutes } from '@/sanity/case-studies';
 
 const BASE_URL = 'https://analyst-online.com';
 
@@ -66,6 +67,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ]),
         ),
       },
+    });
+  }
+
+  const caseRoutes = await getCaseRoutes().catch(() => {
+    console.warn('Could not fetch published case routes for the sitemap.');
+    return [];
+  });
+  for (const study of caseRoutes) {
+    entries.push({
+      url: `${BASE_URL}${casePath(study.locale, study.slug)}`,
+      lastModified: new Date(study._updatedAt || study.publishedAt),
+      alternates: { languages: caseLanguages(caseRoutes, study.slug) },
     });
   }
 

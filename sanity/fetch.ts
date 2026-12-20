@@ -4,6 +4,7 @@ export const CMS_CONTENT_TAGS = [
   'page',
   'service',
   'blogPost',
+  'caseStudy',
   'contactInfo',
   'omnidashBlock',
   'faq',

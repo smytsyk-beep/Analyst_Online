@@ -37,9 +37,9 @@ export default defineType({
     }),
     defineField({
       name: 'client',
-      title: 'Client',
+      title: 'Client or project owner',
       type: 'string',
-      description: 'Client name or "Anonymous client"',
+      description: 'For an in-house project, identify it as such.',
       validation: (Rule) => Rule.required(),
     }),
     defineField({
@@ -47,6 +47,17 @@ export default defineType({
       title: 'Industry',
       type: 'string',
       description: 'E.g., "E-commerce", "SaaS", "Retail"',
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Card summary',
+      type: 'text',
+      rows: 2,
+    }),
+    defineField({
+      name: 'statusLabel',
+      title: 'Project status',
+      type: 'string',
     }),
     defineField({
       name: 'coverImage',
@@ -78,6 +89,29 @@ export default defineType({
       rows: 4,
       description: 'How did you solve it?',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'features',
+      title: 'Capabilities',
+      type: 'array',
+      of: [{ type: 'string' }],
+    }),
+    defineField({
+      name: 'audience',
+      title: 'Who can use this solution?',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({
+      name: 'seoTitle',
+      title: 'SEO title',
+      type: 'string',
+    }),
+    defineField({
+      name: 'seoDescription',
+      title: 'SEO description',
+      type: 'text',
+      rows: 2,
     }),
     defineField({
       name: 'results',

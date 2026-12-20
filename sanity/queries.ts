@@ -266,19 +266,14 @@ export const allFaqQuery = groq`
 // Case Studies queries
 // ============================================================================
 
+// All public case views use the same publication cutoff.
+const publishedCase = groq`_type == "caseStudy" && defined(slug.current) && dateTime(publishedAt) <= dateTime(now())`;
+const caseSummaryFields = groq`title, slug, locale, client, industry, statusLabel, coverImage, metrics, publishedAt,
+  "summary": coalesce(summary, challenge)`;
+
 export const caseStudiesListQuery = groq`
-  *[_type == "caseStudy" && locale == $locale && defined(publishedAt)] 
-  | order(publishedAt desc) {
-    _id,
-    title,
-    slug,
-    client,
-    industry,
-    coverImage,
-    metrics,
-    tags,
-    featured,
-    publishedAt
+  *[${publishedCase} && locale == $locale] | order(publishedAt desc, slug.current asc) {
+    ${caseSummaryFields}
   }
 `;
 
@@ -297,22 +292,8 @@ export const featuredCasesQuery = groq`
 `;
 
 export const caseStudyQuery = groq`
-  *[_type == "caseStudy" && slug.current == $slug && locale == $locale][0] {
-    _id,
-    title,
-    slug,
-    locale,
-    client,
-    industry,
-    coverImage,
-    challenge,
-    solution,
-    results,
-    metrics,
-    images,
-    tags,
-    publishedAt,
-    featured
+  *[${publishedCase} && slug.current == $slug && locale == $locale][0] {
+    ${caseSummaryFields}, challenge, solution, features, results, audience, tags, seoTitle, seoDescription
   }
 `;
 
@@ -384,7 +365,7 @@ export const allServicesForSitemapQuery = groq`
 `;
 
 export const allCasesForSitemapQuery = groq`
-  *[_type == "caseStudy" && defined(slug) && defined(publishedAt)] {
+  *[${publishedCase} && locale in $locales] {
     "slug": slug.current,
     locale,
     publishedAt,
