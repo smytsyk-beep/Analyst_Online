@@ -7,4 +7,14 @@ import omnidashBlock from './omnidashBlock';
 import blogPost from './blogPost';
 import contactInfo from './contactInfo';
 
-export const schemaTypes = [page, service, caseStudy, faq, omnidashBlock, blogPost, contactInfo];
+import tag from './tag';
+export const schemaTypes = [
+  tag,
+  page,
+  service,
+  caseStudy,
+  faq,
+  omnidashBlock,
+  blogPost,
+  contactInfo,
+];

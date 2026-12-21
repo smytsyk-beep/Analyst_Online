@@ -1,3 +1,4 @@
+import { tagProjection } from '../sanity/tagProjection';
 // scripts/export-content.ts
 import { sanityClient } from '../sanity/client';
 import { groq } from 'next-sanity';
@@ -185,7 +186,7 @@ async function exportContent() {
       results,
       metrics,
       images,
-      tags,
+      ${tagProjection},
       publishedAt,
       featured
     }`,
@@ -234,7 +235,7 @@ async function exportContent() {
       "coverImageAlt": coverImage.alt,
       body,
       publishedAt,
-      tags,
+      ${tagProjection},
       author,
       seoTitle,
       seoDescription

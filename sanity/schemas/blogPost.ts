@@ -1,3 +1,4 @@
+import { tagFields } from './tag';
 import { localeOptions } from '../locales';
 // sanity/schemas/blogPost.ts
 import { defineType, defineField } from 'sanity';
@@ -121,15 +122,7 @@ export default defineType({
       type: 'datetime',
       description: 'Leave empty for draft posts',
     }),
-    defineField({
-      name: 'tags',
-      title: 'Tags',
-      type: 'array',
-      of: [{ type: 'string' }],
-      options: {
-        layout: 'tags',
-      },
-    }),
+    ...tagFields,
     defineField({
       name: 'author',
       title: 'Author',

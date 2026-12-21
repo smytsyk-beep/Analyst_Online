@@ -1,3 +1,4 @@
+import { tagFields } from './tag';
 import { localeOptions } from '../locales';
 // sanity/schemas/caseStudy.ts
 import { defineType, defineField } from 'sanity';
@@ -178,15 +179,7 @@ export default defineType({
         },
       ],
     }),
-    defineField({
-      name: 'tags',
-      title: 'Tags',
-      type: 'array',
-      of: [{ type: 'string' }],
-      options: {
-        layout: 'tags',
-      },
-    }),
+    ...tagFields,
     defineField({
       name: 'publishedAt',
       title: 'Published At',

@@ -1,3 +1,4 @@
+import { tagProjection } from './tagProjection';
 // sanity/queries.ts
 import { groq } from 'next-sanity';
 
@@ -293,7 +294,7 @@ export const featuredCasesQuery = groq`
 
 export const caseStudyQuery = groq`
   *[${publishedCase} && slug.current == $slug && locale == $locale][0] {
-    ${caseSummaryFields}, challenge, solution, features, results, audience, tags, seoTitle, seoDescription
+    ${caseSummaryFields}, challenge, solution, features, results, audience, ${tagProjection}, seoTitle, seoDescription
   }
 `;
 
@@ -316,7 +317,7 @@ export const blogListQuery = groq`
       alt
     },
     publishedAt,
-    tags
+    ${tagProjection}
   }
 `;
 
@@ -336,7 +337,7 @@ export const blogPostQuery = groq`
     },
     body,
     publishedAt,
-    tags,
+    ${tagProjection},
     seoTitle,
     seoDescription
   }
