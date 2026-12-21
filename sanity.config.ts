@@ -55,6 +55,7 @@ const structure: StructureResolver = (S) =>
       localeList(S, 'blogPost', 'Blog Posts'),
       localeList(S, 'service', 'Services'),
       localeList(S, 'caseStudy', 'Case Studies'),
+      S.documentTypeListItem('tag').title('Tags'),
       S.divider(),
       localeList(S, 'contactInfo', 'Contact Info'),
       localeList(S, 'omnidashBlock', 'OmniDash Blocks'),
